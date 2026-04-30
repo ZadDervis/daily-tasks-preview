@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__7c6a5fa6-61dc-4410-8efa-fa2df344942d__atlassianUserInfo",
+      "mcp__7c6a5fa6-61dc-4410-8efa-fa2df344942d__getAccessibleAtlassianResources",
+      "mcp__7c6a5fa6-61dc-4410-8efa-fa2df344942d__lookupJiraAccountId",
+      "mcp__7c6a5fa6-61dc-4410-8efa-fa2df344942d__searchJiraIssuesUsingJql",
+      "mcp__65689971-ff3c-4de5-89f8-64b1e21ca457__slack_send_message",
+      "mcp__Claude_Preview__preview_start",
+      "mcp__65689971-ff3c-4de5-89f8-64b1e21ca457__slack_create_canvas",
+      "mcp__65689971-ff3c-4de5-89f8-64b1e21ca457__slack_search_channels",
+      "mcp__65689971-ff3c-4de5-89f8-64b1e21ca457__slack_search_users",
+      "mcp__scheduled-tasks__list_scheduled_tasks",
+      "mcp__scheduled-tasks__update_scheduled_task"
+    ]
+  }
+}

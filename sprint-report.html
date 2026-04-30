@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sprint Report — April 27, 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #0f1117;
+    color: #e2e8f0;
+    padding: 32px;
+    min-height: 100vh;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-bottom: 28px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+  .card {
+    background: #1e2231;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #2d3348;
+  }
+  .card h2 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card h2 span.count {
+    background: #334155;
+    color: #94a3b8;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 99px;
+  }
+  .task-list { list-style: none; }
+  .task-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid #2d3348;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .task-list li:last-child { border-bottom: none; }
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 99px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .status-planned    { background:#1e3a5f; color:#60a5fa; }
+  .status-progress   { background:#1c3a2e; color:#34d399; }
+  .status-review     { background:#2d2a1e; color:#fbbf24; }
+  .status-reopened   { background:#3b1f1f; color:#f87171; }
+  .status-done       { background:#1f2d2a; color:#6ee7b7; }
+  .status-deploy     { background:#2d1f3b; color:#c084fc; }
+  .prio-highest { color:#f87171; font-weight:700; }
+  .prio-high    { color:#fb923c; font-weight:600; }
+  .prio-medium  { color:#94a3b8; }
+  .prio-low     { color:#64748b; }
+  .prio-lowest  { color:#475569; }
+  .chart-card {
+    background: #1e2231;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #2d3348;
+    margin-bottom: 24px;
+  }
+  .chart-card h2 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-bottom: 16px;
+  }
+  .chart-wrap { height: 220px; position: relative; }
+  .summary-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stat {
+    background: #1e2231;
+    border: 1px solid #2d3348;
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .stat .num { font-size: 28px; font-weight: 700; color: #fff; }
+  .stat .label { font-size: 11px; color: #64748b; margin-top: 3px; }
+  .stat .name { font-size: 12px; color: #94a3b8; font-weight: 600; margin-top: 2px; }
+</style>
+</head>
+<body>
+<h1>Sprint Task Report</h1>
+<p class="subtitle">April 27, 2026 · Zad Academy · 4 team members · 39 total tasks</p>
+
+<!-- Summary cards -->
+<div class="summary-row">
+  <div class="stat">
+    <div class="num">10</div>
+    <div class="name">Baraa Dervis</div>
+    <div class="label">2 in progress · 3 planned · 3 done</div>
+  </div>
+  <div class="stat">
+    <div class="num">4</div>
+    <div class="name">Mohamed Kharaba</div>
+    <div class="label">3 in progress · 1 planned</div>
+  </div>
+  <div class="stat">
+    <div class="num">10</div>
+    <div class="name">Mellaoui Mohamed</div>
+    <div class="label">3 in progress · 5 planned · 1 done</div>
+  </div>
+  <div class="stat">
+    <div class="num">15</div>
+    <div class="name">Tareq Nassry</div>
+    <div class="label">5 in progress · 8 planned · 2 done</div>
+  </div>
+</div>
+
+<!-- Bar chart -->
+<div class="chart-card">
+  <h2>Task Distribution by Status</h2>
+  <div class="chart-wrap">
+    <canvas id="barChart"></canvas>
+  </div>
+</div>
+
+<!-- Task lists grid -->
+<div class="grid">
+
+  <!-- Baraa -->
+  <div class="card">
+    <h2>Baraa Dervis <span class="count">10</span></h2>
+    <ul class="task-list">
+      <li><span class="badge status-reopened">Re-Opened</span><span class="prio-high">ACADEMY-7842</span>&nbsp;Restrict Mode: QA different languages with different dates</li>
+      <li><span class="badge status-progress">In Progress</span><span class="prio-high">ACADEMY-10068</span>&nbsp;Active data: Many LMSs not synced to Student Overview</li>
+      <li><span class="badge status-progress">In Progress</span><span class="prio-low">ACADEMY-9602</span>&nbsp;Review Resource Server | File naming</li>
+      <li><span class="badge status-review">Tech Review</span><span class="prio-medium">ACADEMY-8737</span>&nbsp;Edit Profile: Create FDD for automation</li>
+      <li><span class="badge status-planned">Planned</span><span class="prio-medium">ACADEMY-10082</span>&nbsp;Notifications: no data when passing exams or a course</li>
+      <li><span class="badge status-planned">Planned</span><span class="prio-medium">ACADEMY-9894</span>&nbsp;Redirection link to certificate website for graduates</li>
+      <li><span class="badge status-planned">Planned</span><span class="prio-medium">ACADEMY-9175</span>&nbsp;English ArtLMS: Make two quizzes available for all courses</li>
+      <li><span class="badge status-done">Done</span>CAIC-78 — Implement gender radio button</li>
+      <li><span class="badge status-done">Done</span>CAIC-73 — Homepage (Logged out) Front-end</li>
+      <li><span class="badge status-done">Done</span>CAIC-15 — Frontpage / Homepage (logged out)</li>
+    </ul>
+  </div>
+
+  <!-- Kharaba -->
+  <div class="card">
+    <h2>Mohamed Kharaba <span class="count">4</span></h2>
+    <ul class="task-list">
+      <li><span class="badge status-progress">In Progress</span><span class="prio-high">ACADEMY-9109</span>&nbsp;External Dashboard: refactor to remove redundancy</li>
+      <li><span class="badge status-progress">In Progress</span><span class="prio-medium">ACADEMY-10047</span>&nbsp;SAP frontend: initialize the project</li>
+      <li><span class="badge status-progress">In Progress</span><span class="prio-lowest">ACADEMY-10080</span>&nbsp;Waafr Website: performance enhancements</li>
+      <li><span class="badge status-planned">Planned</span><span class="prio-medium">ACADEMY-7480</span>&nbsp;External Dashboard: add user management</li>
+    </ul>
+  </div>
+
+  <!-- Mellaoui -->
+  <div class="card">
+    <h2>Mellaoui Mohamed <span class="count">10</span></h2>
+    <ul class="task-list">
+      <li><span class="badge status-progress">In Progress</span><span class="prio-medium">ACADEMY-10016</span>&nbsp;SAP Laravel APP: Create App structure</li>
+      <li><span class="badge status-progress">In Progress</span><span class="prio-medium">ACADEMY-10018</span>&nbsp;SAP Laravel App: Create Enrollment automation</li>
+      <li><span class="badge status-progress">In Progress</span><span class="prio-medium">ACADEMY-10071</span>&nbsp;Ollama SEO: Generation takes too long</li>
+      <li><span class="badge status-review">Tech Review</span><span class="prio-lowest">ACADEMY-9981</span>&nbsp;Setup environment</li>
+      <li><span class="badge status-planned">Planned</span><span class="prio-medium">ACADEMY-9980</span>&nbsp;SAP Laravel APP: Create Program Orchestrator</li>
+      <li><span class="badge status-planned">Planned</span><span class="prio-medium">ACADEMY-10017</span>&nbsp;SAP Laravel: Program and batches management</li>
+      <li><span class="badge status-planned">Planned</span><span class="prio-medium">ACADEMY-10019</span>&nbsp;SAP Laravel: Students List and CRUD</li>
+      <li><span class="badge status-planned">Planned</span><span class="prio-medium">ACADEMY-10020</span>&nbsp;SAP Laravel: Create models and database structure</li>
+      <li><span class="badge status-planned">Planned</span><span class="prio-medium">ACADEMY-10023</span>&nbsp;Moodle Agent plugin: Create the plugin agent</li>
+      <li><span class="badge status-done">Done</span>ACADEMY-10029 — Allow Ollama connection to MRP Server</li>
+    </ul>
+  </div>
+
+  <!-- Tareq -->
+  <div class="card">
+    <h2>Tareq Nassry <span class="count">15</span></h2>
+    <ul class="task-list">
+      <li><span class="badge status-deploy">Ready Deploy</span><span class="prio-highest">ACADEMY-9847</span>&nbsp;Update SSL certificate for Live Agent (every 2 months)</li>
+      <li><span class="badge status-progress">In Progress</span><span class="prio-high">ACADEMY-9916</span>&nbsp;Sendy Lists: MRP dashboard (auto cron update)</li>
+      <li><span class="badge status-progress">In Progress</span><span class="prio-medium">ACADEMY-9972</span>&nbsp;Moodle Upgrade tool (3.2 → 5.1)</li>
+      <li><span class="badge status-progress">In Progress</span><span class="prio-medium">ACADEMY-10030</span>&nbsp;ZBS-001: System Administration Track</li>
+      <li><span class="badge status-progress">In Progress</span><span class="prio-medium">ACADEMY-10031</span>&nbsp;Phase 1: Foundations of Systems & Infrastructure</li>
+      <li><span class="badge status-planned">Planned</span><span class="prio-highest">ACADEMY-10081</span>&nbsp;Deliverable: Master-LMS compressed file for Taleem Muyssar</li>
+      <li><span class="badge status-planned">Planned</span><span class="prio-medium">ACADEMY-10032</span>&nbsp;Phase 2: Automation & Configuration Management</li>
+      <li><span class="badge status-planned">Planned</span><span class="prio-medium">ACADEMY-10033</span>&nbsp;Phase 3: Containerization & Distributed Workloads</li>
+      <li><span class="badge status-planned">Planned</span><span class="prio-medium">ACADEMY-10034</span>&nbsp;Phase 4: Cloud Services, DNS & Secrets Mgmt</li>
+      <li><span class="badge status-planned">Planned</span><span class="prio-medium">ACADEMY-10035</span>&nbsp;Phase 5: Container Orchestration (Docker Swarm)</li>
+      <li><span class="badge status-planned">Planned</span><span class="prio-medium">ACADEMY-10036</span>&nbsp;Phase 6: Infrastructure as Code (IaC)</li>
+      <li><span class="badge status-planned">Planned</span><span class="prio-medium">ACADEMY-10037</span>&nbsp;Phase 7: CI/CD & Full Automation Pipelines</li>
+      <li><span class="badge status-planned">Planned</span><span class="prio-medium">ACADEMY-10038</span>&nbsp;Phase 8: Program Recordings & Applied Learning</li>
+      <li><span class="badge status-done">Done</span>CAIC-87 — Create subdomain mozawid.iiao.ca</li>
+      <li><span class="badge status-done">Done</span>ACADEMY-10050 — [Bug] Data Duplication in Arabic Reports</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const ctx = document.getElementById('barChart').getContext('2d');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: ['Baraa Dervis', 'Mohamed Kharaba', 'Mellaoui Mohamed', 'Tareq Nassry'],
+    datasets: [
+      {
+        label: 'Done',
+        data: [3, 0, 1, 2],
+        backgroundColor: '#059669',
+      },
+      {
+        label: 'In Progress',
+        data: [2, 3, 3, 5],
+        backgroundColor: '#2563eb',
+      },
+      {
+        label: 'Tech Review / Deploy',
+        data: [1, 0, 1, 1],
+        backgroundColor: '#d97706',
+      },
+      {
+        label: 'Re-Opened',
+        data: [1, 0, 0, 0],
+        backgroundColor: '#dc2626',
+      },
+      {
+        label: 'Planned',
+        data: [3, 1, 5, 8],
+        backgroundColor: '#374151',
+      },
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        labels: { color: '#94a3b8', font: { size: 11 } }
+      }
+    },
+    scales: {
+      x: {
+        stacked: true,
+        ticks: { color: '#94a3b8', font: { size: 11 } },
+        grid: { color: '#2d3348' }
+      },
+      y: {
+        stacked: true,
+        ticks: { color: '#94a3b8', font: { size: 11 }, stepSize: 1 },
+        grid: { color: '#2d3348' }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>
